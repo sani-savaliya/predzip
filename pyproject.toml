@@ -1,0 +1,37 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "predzip"
+version = "0.1.0"
+description = "Predictive lossless compression: an adaptive byte model + arithmetic coder (Language-Modeling-Is-Compression baseline)."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [{ name = "Sunny" }]
+keywords = ["compression", "arithmetic-coding", "lossless", "language-modeling"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Archiving :: Compression",
+]
+dependencies = ["typer>=0.12"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0", "pytest-cov>=5.0"]
+
+[project.scripts]
+predzip = "predzip.cli:app"
+
+[project.urls]
+Homepage = "https://github.com/sani-savaliya/predzip"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/predzip"]
+
+[tool.pytest.ini_options]
+addopts = "--cov=predzip --cov-report=term-missing"
+testpaths = ["tests"]
